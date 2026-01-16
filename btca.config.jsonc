@@ -1,0 +1,43 @@
+{
+	"$schema": "https://btca.dev/btca.schema.json",
+	"resources": [
+		{
+			"name": "lancedb",
+			"type": "git",
+			"url": "https://github.com/lancedb/lancedb.git",
+			"branch": "main",
+			"specialNotes": "LanceDB vector database. Focus on nodejs SDK and TypeScript integration."
+		},
+		{
+			"name": "tree-sitter",
+			"type": "git",
+			"url": "https://github.com/tree-sitter/node-tree-sitter.git",
+			"branch": "master",
+			"specialNotes": "Tree-sitter Node.js bindings. Reference for AST parsing API and language grammar usage."
+		},
+		{
+			"name": "ai-sdk",
+			"type": "git",
+			"url": "https://github.com/vercel/ai.git",
+			"branch": "main",
+			"specialNotes": "Vercel AI SDK. Focus on embeddings API, provider patterns, and @ai-sdk/openai-compatible usage."
+		},
+		{
+			"name": "chokidar",
+			"type": "git",
+			"url": "https://github.com/paulmillr/chokidar.git",
+			"branch": "main",
+			"specialNotes": "File watcher library. Reference for watch patterns and event handling."
+		},
+		{
+			"name": "commander",
+			"type": "git",
+			"url": "https://github.com/tj/commander.js.git",
+			"branch": "master",
+			"specialNotes": "CLI framework. Reference for command patterns, options, and subcommands."
+		}
+	],
+	"model": "anthropic--claude-4.5-opus",
+	"provider": "sap-ai-proxy",
+	"providerTimeoutMs": 300000
+}

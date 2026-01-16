@@ -1,0 +1,67 @@
+{
+  "name": "codesearch",
+  "version": "0.1.0",
+  "description": "Local semantic similarity search for codebases",
+  "type": "module",
+  "bin": {
+    "codesearch": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:bin": "bun build --compile --minify --target=bun src/cli/index.ts --outfile=codesearch",
+    "build:bin:linux": "bun build --compile --minify --target=bun-linux-x64 src/cli/index.ts --outfile=codesearch-linux-x64",
+    "build:bin:linux-arm": "bun build --compile --minify --target=bun-linux-arm64 src/cli/index.ts --outfile=codesearch-linux-arm64",
+    "build:bin:macos": "bun build --compile --minify --target=bun-darwin-arm64 src/cli/index.ts --outfile=codesearch-macos-arm64",
+    "build:bin:macos-x64": "bun build --compile --minify --target=bun-darwin-x64 src/cli/index.ts --outfile=codesearch-macos-x64",
+    "build:bin:windows": "bun build --compile --minify --target=bun-windows-x64 src/cli/index.ts --outfile=codesearch-windows-x64.exe",
+    "build:all": "bun run build && bun run build:bin",
+    "build:release": "bun run build && bun run build:bin:linux && bun run build:bin:linux-arm && bun run build:bin:macos && bun run build:bin:macos-x64 && bun run build:bin:windows",
+    "dev": "tsc --watch --preserveWatchOutput",
+    "dev:run": "bun --watch src/cli/index.ts --",
+    "start": "bun dist/cli/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src",
+    "lint:fix": "biome check --write src",
+    "format": "biome format --write src",
+    "check": "biome check --write src && tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.12",
+    "@ai-sdk/openai-compatible": "^2.0.13",
+    "@ai-sdk/provider": "^3.0.4",
+    "@lancedb/lancedb": "^0.23.0",
+    "ai": "^6.0.39",
+    "apache-arrow": "^19.0.0",
+    "chokidar": "^4.0.0",
+    "commander": "^13.0.0",
+    "comment-json": "^4.5.1",
+    "cosmiconfig": "^9.0.0",
+    "glob": "^13.0.0",
+    "ignore": "^7.0.0",
+    "istextorbinary": "^9.5.0",
+    "p-limit": "^6.0.0",
+    "tree-sitter": "0.21.1",
+    "tree-sitter-go": "0.21.0",
+    "tree-sitter-javascript": "0.21.0",
+    "tree-sitter-python": "0.21.0",
+    "tree-sitter-rust": "0.21.0",
+    "tree-sitter-typescript": "0.21.2",
+    "yaml": "^2.8.2",
+    "yocto-spinner": "^1.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.11",
+    "@types/node": "^22.0.0",
+    "btca": "^1.0.44",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "trustedDependencies": [
+    "tree-sitter-go",
+    "tree-sitter-javascript",
+    "tree-sitter-python",
+    "tree-sitter-rust"
+  ]
+}

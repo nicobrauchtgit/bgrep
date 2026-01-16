@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Compiled binaries
+codesearch
+codesearch-*
+
+# btca cache
+.btca
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Codesearch index
+.codesearch
+
+.direnv/
+
+.envrc
